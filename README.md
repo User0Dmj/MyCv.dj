@@ -2,7 +2,7 @@
 
 A responsive, single-page personal portfolio website presenting my background, interests, selected projects, and contact information.
 
-**Live website:** [djeltiilyes.github.io](https://djeltiilyes.github.io/)
+**Live website:** [djeltiilyes.github.io](https://user0dmj.github.io/MyCv.dj/)
 
 ## Overview
 
@@ -44,7 +44,7 @@ Then visit [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-The live website is available at [https://djeltiilyes.github.io/](https://djeltiilyes.github.io/).
+The live website is available at [https://user0dmj.github.io/MyCv.dj/](https://user0dmj.github.io/MyCv.dj/).
 
 ## Notes
 
