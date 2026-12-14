@@ -1,20 +1,20 @@
 # Djelti Ilyes — Personal Portfolio Website
 
-A responsive, single-page personal portfolio website presenting my background, interests, selected projects, and contact information.
+A responsive, single-page personal portfolio website presenting my background, interests, and selected work.
 
-**Live website:** [djeltiilyes.github.io](https://user0dmj.github.io/MyCv.dj/)
+**Live website:** [Open the portfolio](https://user0dmj.github.io/MyCv.dj/)
 
 ## Overview
 
-The website is implemented as a static front-end project. Its main page is built with HTML, CSS, and JavaScript, with styling and interactions contained in the corresponding source files.
+The published page is a static HTML/CSS/JavaScript website. The primary page and its current styling and interactions are contained in `index.html`. The repository also retains `style.css` and `script.js` as separate source files from earlier iterations.
 
-## Project structure
+## Repository contents
 
 ```text
 .
-├── index.html   # Main portfolio page and page content
-├── style.css    # Styling and responsive layout
-├── script.js    # Client-side interactions and animations
+├── index.html   # Current page, including inline styles and scripts
+├── style.css    # Retained stylesheet file
+├── script.js    # Retained JavaScript file
 └── README.md    # Project documentation
 ```
 
@@ -24,31 +24,29 @@ The website is implemented as a static front-end project. Its main page is built
 - CSS3
 - JavaScript
 - Responsive web design
+- Optional third-party animation and icon libraries loaded from CDNs
 
-The current page also references third-party front-end libraries and web fonts. Those dependencies are loaded externally by the page.
+The page is designed to remain readable when the animation libraries are unavailable; animations are progressive enhancements, not a requirement for the main content.
 
 ## Run locally
 
 No build step is required.
 
-1. Clone the repository.
-2. Open `index.html` in a browser.
-
-For a local development server, run:
-
 ```bash
+git clone https://github.com/User0Dmj/MyCv.dj.git
+cd MyCv.dj
 python3 -m http.server 8000
 ```
 
-Then visit [http://localhost:8000](http://localhost:8000).
+Open [http://localhost:8000](http://localhost:8000).
 
 ## Deployment
 
-The live website is available at [https://user0dmj.github.io/MyCv.dj/](https://user0dmj.github.io/MyCv.dj/).
+This repository is a GitHub Pages **project site**. Its default address follows the owner/repository URL format:
 
-## Notes
+[https://user0dmj.github.io/MyCv.dj/](https://user0dmj.github.io/MyCv.dj/)
 
-This repository currently contains a single-page website. It does not contain separate `projects.html`, `research.html`, or `contact.html` files; the earlier README structure was outdated.
+GitHub Pages deployment is configured for this repository. See the [deployment workflow history](https://github.com/User0Dmj/MyCv.dj/actions).
 
 ---
 
