@@ -1,34 +1,36 @@
-# Djelti Ilyes — Personal Portfolio Website
+# Djelti Ilyes — Personal Portfolio
 
-A responsive, single-page personal portfolio website presenting my background, interests, and selected work.
+A clean, responsive portfolio website presenting my academic background, technical interests, and selected software projects.
 
-**Live website:** [Open the portfolio](https://user0dmj.github.io/MyCv.dj/)
+**Live website:** https://user0dmj.github.io/MyCv.dj/
 
-## Overview
+## Design
 
-The published page is a static HTML/CSS/JavaScript website. The primary page and its current styling and interactions are contained in `index.html`. The repository also retains `style.css` and `script.js` as separate source files from earlier iterations.
+- Editorial, minimal visual style with a neutral palette.
+- Responsive layout for desktop, tablet, and mobile.
+- English, Russian, French, and Arabic language options.
+- No external JavaScript frameworks, animation libraries, icon packs, or paid APIs.
+- Accessible navigation, semantic page sections, and reduced-motion support.
 
-## Repository contents
+## Content
+
+- Professional introduction and academic background.
+- Three featured projects with direct repository links.
+- Technologies grouped by practical use.
+- GitHub contact link.
+
+## Project structure
 
 ```text
 .
-├── index.html   # Current page, including inline styles and scripts
-├── style.css    # Retained stylesheet file
-├── script.js    # Retained JavaScript file
-└── README.md    # Project documentation
+├── index.html    # Semantic page structure and content
+├── style.css     # Responsive visual design
+├── script.js     # Language switcher and mobile navigation
+├── favicon.svg   # Site icon
+└── README.md     # Project documentation
 ```
 
-## Technology
-
-- HTML5
-- CSS3
-- JavaScript
-- Responsive web design
-- Optional third-party animation and icon libraries loaded from CDNs
-
-The page is designed to remain readable when the animation libraries are unavailable; animations are progressive enhancements, not a requirement for the main content.
-
-## Run locally
+## Local preview
 
 No build step is required.
 
@@ -38,15 +40,19 @@ cd MyCv.dj
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Open http://localhost:8000.
 
 ## Deployment
 
-This repository is a GitHub Pages **project site**. Its default address follows the owner/repository URL format:
+Published with GitHub Pages from the repository's `main` branch.
 
-[https://user0dmj.github.io/MyCv.dj/](https://user0dmj.github.io/MyCv.dj/)
+Live URL: https://user0dmj.github.io/MyCv.dj/
 
-GitHub Pages deployment is configured for this repository. See the [deployment workflow history](https://github.com/User0Dmj/MyCv.dj/actions).
+## Customization
+
+- Update project cards and links in `index.html`.
+- Adjust visual tokens and breakpoints in `style.css`.
+- Add or edit translations in the `translations` object in `script.js`.
 
 ---
 
