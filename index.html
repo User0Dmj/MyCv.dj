@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://user0dmj.github.io/MyCv.dj/" />
   <title>DJELTI ILYES — AI & Machine Learning</title>
   <meta name="description" content="Portfolio of Djelti Ilyes, PhD student in Artificial Intelligence and Machine Learning, showcasing software projects and technical interests." />
 
@@ -16,10 +17,6 @@
   <!-- Remix Icons -->
 
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
-
-  <!-- AOS CSS -->
-
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
 <style>
 /* ============================================================
@@ -2129,8 +2126,7 @@ navigate(user)</code></pre>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
+  
 <script>
 /* ============================================================
    DJELTI ILYES — Portfolio Scripts
@@ -2524,16 +2520,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ----- Particle Background -----
   const heroCanvas = document.getElementById('heroCanvas');
   if (heroCanvas) new ParticleNetwork(heroCanvas);
-
-  // ----- Initialize AOS -----
-  if (window.AOS && typeof window.AOS.init === 'function') {
-    window.AOS.init({
-      duration: 800,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 80
-    });
-  }
 
   // ----- Set Language -----
   setLanguage(currentLang);
