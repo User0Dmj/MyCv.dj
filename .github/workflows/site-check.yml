@@ -1,0 +1,66 @@
+name: Portfolio quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Validate page links and local assets
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class PageCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.fragments = []
+                  self.assets = []
+                  self.html_attrs = {}
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "html":
+                      self.html_attrs = attrs
+                  if "id" in attrs:
+                      self.ids.append(attrs["id"])
+                  href = attrs.get("href", "")
+                  src = attrs.get("src", "")
+                  if href.startswith("#"):
+                      self.fragments.append(href[1:])
+                  for value in (href, src):
+                      if value.startswith("./"):
+                          self.assets.append(value[2:])
+
+          parser = PageCheck()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          parser.close()
+
+          duplicates = sorted({item for item in parser.ids if parser.ids.count(item) > 1})
+          missing_fragments = sorted(set(parser.fragments) - set(parser.ids))
+          missing_assets = sorted(path for path in parser.assets if not Path(path).is_file())
+
+          assert parser.html_attrs.get("lang"), "The HTML document must declare a language."
+          assert "viewport" in Path("index.html").read_text(encoding="utf-8"), "Missing responsive viewport metadata."
+          assert not duplicates, f"Duplicate IDs: {duplicates}"
+          assert not missing_fragments, f"Broken in-page links: {missing_fragments}"
+          assert not missing_assets, f"Missing local assets: {missing_assets}"
+          print("Portfolio structure, in-page links, and local assets passed.")
+          PY
